@@ -1,0 +1,130 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDEs and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+settings.yaml
+settings.local.yaml
+config.yaml
+config.local.yaml
+
+# OpenNHI local runtime data
+.opennhi/
+opennhi-data/
+scan-results/
+scans/
+reports/generated/
+exports/
+
+# Extracted or generated sensitive data
+raw/
+processed/
+ai_outputs/
+risk_outputs/
+local_scans/
+*.local.json
+*.scan.json
+*.dump.json
+
+# Credentials and secrets
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+*secret*
+*secrets*
+*credential*
+*credentials*
+token.json
+tokens.json
+
+# SailPoint sensitive exports
+sailpoint_identities.json
+sailpoint_accounts.json
+sailpoint_entitlements.json
+identitynow_*.json
+
+# LDAP/AD sensitive exports
+ldap_users.json
+ldap_groups.json
+ad_users.json
+ad_groups.json
+directory_*.json
+
+# AI / LLM local files and outputs
+.ollama/
+models/
+llama*/
+mistral*/
+codellama*/
+*.gguf
+*.ggml
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+ai/
+llm_outputs/
+prompts/generated/
+responses/
+*.prompt.log
+*.llm.log
+
+# Logs and real reports
+logs/
+*.log
+debug.log
+*.real.html
+*.real.md
+*.real.csv
+customer-reports/
+client-reports/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.tsbuildinfo
+
+# Local demo/mock data
+mock_data/
+LOCAL_DEMO.md
+CONTEXT_OpenNHI.md
+docs/demo-mode.md
+docs/local/
+frontend/public/dashboard-data/*.json
+frontend/public/brand/
+
+# Keep safe project material
+!examples/
+!examples/settings.example.yaml
+!examples/env.example
+!docs/

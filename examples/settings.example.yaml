@@ -1,0 +1,135 @@
+app:
+  name: "OpenNHI"
+  output_dir: ".opennhi"
+  dashboard_port: 8585
+  auto_open_browser: true
+  mode: "local"
+
+search:
+  service_account_keywords:
+    - "svc"
+    - "svc_"
+    - "svc-"
+    - "service"
+    - "service_account"
+    - "user_service"
+    - "usr_svc"
+    - "app"
+    - "bot"
+    - "robot"
+    - "rpa"
+    - "batch"
+    - "job"
+    - "api"
+    - "integration"
+    - "sync"
+    - "scheduler"
+    - "automation"
+    - "etl"
+    - "backup"
+    - "sql"
+    - "sap"
+    - "jenkins"
+    - "gitlab"
+    - "github"
+  exclude_keywords:
+    - "employee"
+    - "contractor"
+    - "human"
+    - "pessoa"
+  min_confidence_score: 60
+
+ldap:
+  enabled: true
+  host: "ldap://dc01.company.local"
+  port: 389
+  use_ssl: false
+  base_dn: "DC=company,DC=local"
+  service_account_ous:
+    - "OU=Service Accounts,DC=company,DC=local"
+    - "OU=Applications,DC=company,DC=local"
+    - "OU=Robots,DC=company,DC=local"
+    - "OU=Integrations,DC=company,DC=local"
+    - "OU=Technical Users,DC=company,DC=local"
+  search_filter: "(objectClass=user)"
+  attributes:
+    - "cn"
+    - "sAMAccountName"
+    - "displayName"
+    - "description"
+    - "distinguishedName"
+    - "memberOf"
+    - "userAccountControl"
+    - "lastLogonTimestamp"
+    - "pwdLastSet"
+    - "accountExpires"
+    - "servicePrincipalName"
+    - "whenCreated"
+    - "whenChanged"
+    - "mail"
+    - "manager"
+    - "department"
+    - "title"
+    - "employeeID"
+    - "employeeNumber"
+
+sailpoint:
+  enabled: true
+  tenant_url: "https://company.api.identitynow.com"
+  search_sources:
+    - "Active Directory"
+    - "LDAP"
+    - "Corporate Directory"
+  identity_filters:
+    keywords:
+      - "svc"
+      - "service"
+      - "bot"
+      - "rpa"
+      - "integration"
+      - "api"
+      - "batch"
+  account_filters:
+    include_disabled: false
+    include_orphan_accounts: true
+
+risk:
+  weights:
+    missing_owner: 25
+    missing_description: 10
+    password_never_expires: 20
+    inactive_90_days: 10
+    inactive_180_days: 20
+    privileged_group: 30
+    found_in_ldap_not_in_sailpoint: 30
+    found_in_sailpoint_not_in_ldap: 15
+    has_spn: 15
+    no_recent_review: 20
+    too_many_groups: 10
+    orphan_account: 25
+  privileged_group_keywords:
+    - "admin"
+    - "domain admins"
+    - "enterprise admins"
+    - "privileged"
+    - "root"
+    - "superuser"
+    - "operator"
+    - "production"
+    - "prod_admin"
+    - "security"
+    - "sql_admin"
+    - "sap_admin"
+
+recommendations:
+  enabled: true
+  mode: "rule_based"
+
+ai:
+  enabled: true
+  provider: "ollama"
+  model: "llama3.2:3b"
+  endpoint: "http://localhost:11434"
+  timeout_seconds: 180
+  max_identities_per_scan: 10
+  store_ai_outputs: false
