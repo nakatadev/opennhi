@@ -1,5 +1,91 @@
 # OpenNHI
 
+## English
+
+OpenNHI is a local-first, read-only open source tool to discover, classify and analyze non-human identities in SailPoint Identity Security Cloud and Active Directory/LDAP.
+
+It helps IAM and IGA teams identify service accounts, technical users, orphan accounts, privileged service accounts, missing owners and governance gaps.
+
+### Features
+
+- Read-only SailPoint ISC extraction
+- Read-only LDAP/Active Directory extraction
+- Normalization of identities, accounts, entitlements and LDAP users
+- Service account keyword detection
+- Configurable LDAP OU search
+- Non-human identity classification
+- Rule-based risk scoring
+- Local Llama analysis through Ollama
+- Static React + Vite dashboard with charts
+- No database required
+- Local-first and read-only
+
+### Installation
+
+Install the local Llama runtime and model before running AI analysis:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r backend/requirements.txt
+pip install -e .
+
+cd frontend
+npm install
+npm run build
+cd ..
+```
+
+Linux/macOS:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+pip install -e .
+
+cd frontend
+npm install
+npm run build
+cd ..
+```
+
+### Configuration
+
+Create local files from the examples:
+
+```bash
+cp examples/settings.example.yaml settings.yaml
+cp examples/env.example .env
+```
+
+Fill in:
+
+- `settings.yaml`: SailPoint tenant, LDAP host, base DN, OUs, filters, risk, AI and dashboard.
+- `.env`: SailPoint and LDAP credentials.
+
+### Usage
+
+With the `.venv` active, run:
+
+```bash
+opennhi run
+```
+
+The local dashboard opens at:
+
+```text
+http://127.0.0.1:8585
+```
+
+### Security
+
+OpenNHI is read-only, local-first and does not require a database. Extracted data is stored under `.opennhi/` and ignored by Git. `.env`, local settings, local mocks, generated dashboards, logs, raw exports and AI outputs are also ignored.
+
 ## Portugues
 
 OpenNHI e uma ferramenta open source, local-first e read-only para descobrir, classificar e analisar identidades nao humanas em SailPoint Identity Security Cloud e Active Directory/LDAP.
@@ -92,92 +178,6 @@ http://127.0.0.1:8585
 ### Seguranca
 
 OpenNHI e read-only, local-first e nao precisa de banco de dados. Dados extraidos ficam em `.opennhi/` e sao ignorados pelo Git. Arquivos `.env`, configuracoes locais, mocks locais, dashboards gerados, logs, exports brutos e outputs de IA tambem sao ignorados.
-
-## English
-
-OpenNHI is a local-first, read-only open source tool to discover, classify and analyze non-human identities in SailPoint Identity Security Cloud and Active Directory/LDAP.
-
-It helps IAM and IGA teams identify service accounts, technical users, orphan accounts, privileged service accounts, missing owners and governance gaps.
-
-### Features
-
-- Read-only SailPoint ISC extraction
-- Read-only LDAP/Active Directory extraction
-- Normalization of identities, accounts, entitlements and LDAP users
-- Service account keyword detection
-- Configurable LDAP OU search
-- Non-human identity classification
-- Rule-based risk scoring
-- Local Llama analysis through Ollama
-- Static React + Vite dashboard with charts
-- No database required
-- Local-first and read-only
-
-### Installation
-
-Install the local Llama runtime and model before running AI analysis:
-
-```bash
-ollama pull llama3.2:3b
-```
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r backend/requirements.txt
-pip install -e .
-
-cd frontend
-npm install
-npm run build
-cd ..
-```
-
-Linux/macOS:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r backend/requirements.txt
-pip install -e .
-
-cd frontend
-npm install
-npm run build
-cd ..
-```
-
-### Configuration
-
-Create local files from the examples:
-
-```bash
-cp examples/settings.example.yaml settings.yaml
-cp examples/env.example .env
-```
-
-Fill in:
-
-- `settings.yaml`: SailPoint tenant, LDAP host, base DN, OUs, filters, risk, AI and dashboard.
-- `.env`: SailPoint and LDAP credentials.
-
-### Usage
-
-With the `.venv` active, run:
-
-```bash
-opennhi run
-```
-
-The local dashboard opens at:
-
-```text
-http://127.0.0.1:8585
-```
-
-### Security
-
-OpenNHI is read-only, local-first and does not require a database. Extracted data is stored under `.opennhi/` and ignored by Git. `.env`, local settings, local mocks, generated dashboards, logs, raw exports and AI outputs are also ignored.
 
 ## Documentation
 
